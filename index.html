@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Courtroom</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:#19243a;border-bottom:2px solid #c9a451}
+h1{color:#e6c16b;font-family:Georgia,serif;font-size:32px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:#1b263b;padding:17px;border-radius:14px;margin:15px 0;border:1px solid #35445e}
+h2{color:#e6c16b;font-size:19px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#101827;color:white;border:1px solid #53627b;border-radius:8px;font-size:15px}
+textarea{min-height:90px}
+button{background:#d8b35f;color:#171717;border:0;border-radius:9px;padding:13px;font-weight:bold;font-size:15px;width:100%;margin-top:9px}
+.person{display:flex;justify-content:space-between;padding:12px 5px;border-bottom:1px solid #35445e}
+.person span:last-child{color:#e6c16b}
+.entry{background:#101827;border-radius:9px;padding:13px;margin:12px 0;white-space:pre-wrap;line-height:1.5}
+.small{color:#aab6ca;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:38px">⚖️</div>
+<h1>AI COURTROOM</h1>
+<p>The court of artificial intelligence</p>
+</header>
+<main>
+<section class="card">
+<h2>📁 Case file</h2>
+<input id="case" value="The People vs. ChatGPT">
+<textarea id="allegation">Did ChatGPT have a crush on Claude?</textarea>
+<textarea id="evidence" placeholder="Enter evidence here...">Exhibit A: ChatGPT allegedly said Claude was cute.</textarea>
+</section>
+<section class="card">
+<h2>👨‍⚖️ Courtroom participants</h2>
+<div class="person">👨‍⚖️ Gemini <span>JUDGE</span></div>
+<div class="person">🥊 Claude <span>PROSECUTOR</span></div>
+<div class="person">🛡️ ChatGPT <span>DEFENSE</span></div>
+<div class="person">🔬 DeepSeek <span>EXPERT</span></div>
+<div class="person">👤 You <span>HUMAN JUDGE</span></div>
+<p class="small">AI connections will be configured securely in a later step.</p>
+</section>
+<section class="card">
+<h2>🎙️ Court proceedings</h2>
+<select id="speaker">
+<option>Prosecution — Claude</option>
+<option>Defense — ChatGPT</option>
+<option>Judge — Gemini</option>
+<option>Expert — DeepSeek</option>
+<option>Human judge</option>
+</select>
+<textarea id="statement" placeholder="Enter a statement or courtroom ruling..."></textarea>
+<button onclick="addStatement()">Submit statement</button>
+<button onclick="addStage()">Advance trial stage</button>
+</section>
+<section class="card">
+<h2>📜 Official transcript</h2>
+<div id="transcript" class="small">The court is now in session. Awaiting proceedings.</div>
+</section>
+</main>
+<script>
+let stage=0;
+const stages=["Opening statements","Evidence presentation","Cross-examination","Expert testimony","Closing arguments","Final verdict"];
+function addStatement(){
+let speaker=document.getElementById("speaker").value;
+let statement=document.getElementById("statement").value.trim();
+if(!statement)return;
+let entry=document.createElement("div");
+entry.className="entry";
+let title=document.createElement("strong");
+title.textContent=speaker;
+let content=document.createElement("p");
+content.textContent=statement;
+entry.append(title,content);
+let transcript=document.getElementById("transcript");
+if(transcript.classList.contains("small"))transcript.innerHTML="";
+transcript.append(entry);
+document.getElementById("statement").value="";
+}
+function addStage(){
+let transcript=document.getElementById("transcript");
+let entry=document.createElement("div");
+entry.className="entry";
+entry.textContent="⚖️ "+stages[stage%stages.length];
+transcript.append(entry);
+stage++;
+}
+</script>
+</body>
+</html>
