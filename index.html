@@ -1,91 +1,254 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
 <title>AI Courtroom</title>
 <style>
+:root {
+  --bg:#0b1020;
+  --panel:#18233a;
+  --panel2:#101a2d;
+  --gold:#e5bd69;
+  --muted:#a9b5ca;
+  --line:#35445f;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 12px;background:#19243a;border-bottom:2px solid #c9a451}
-h1{color:#e6c16b;font-family:Georgia,serif;font-size:32px}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:#1b263b;padding:17px;border-radius:14px;margin:15px 0;border:1px solid #35445e}
-h2{color:#e6c16b;font-size:19px}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#101827;color:white;border:1px solid #53627b;border-radius:8px;font-size:15px}
-textarea{min-height:90px}
-button{background:#d8b35f;color:#171717;border:0;border-radius:9px;padding:13px;font-weight:bold;font-size:15px;width:100%;margin-top:9px}
-.person{display:flex;justify-content:space-between;padding:12px 5px;border-bottom:1px solid #35445e}
-.person span:last-child{color:#e6c16b}
-.entry{background:#101827;border-radius:9px;padding:13px;margin:12px 0;white-space:pre-wrap;line-height:1.5}
-.small{color:#aab6ca;font-size:13px}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:#f5f5f5;
+ font-family:system-ui,Arial,sans-serif;
+ font-size:16px;padding-bottom:85px
+}
+header{
+ background:linear-gradient(140deg,#202e49,#111a2c);
+ text-align:center;padding:25px 15px 22px;
+ border-bottom:2px solid var(--gold)
+}
+.logo{font-size:35px}
+h1{font-family:Georgia,serif;color:var(--gold);
+ font-size:29px;margin:7px 0}
+header p{color:var(--muted);font-size:13px;margin:0}
+main{width:100%;max-width:650px;margin:auto;padding:14px}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:18px;margin-bottom:15px;
+ box-shadow:0 5px 18px #0002
+}
+h2{font-size:19px;color:var(--gold);margin:0 0 15px}
+input,textarea,select{
+ width:100%;padding:14px;margin:6px 0 12px;
+ background:var(--panel2);color:white;
+ border:1px solid var(--line);border-radius:10px;
+ font-size:16px;font-family:inherit
+}
+textarea{min-height:90px;resize:vertical}
+button{
+ width:100%;padding:15px;margin:5px 0;
+ background:var(--gold);color:#171717;
+ border:0;border-radius:11px;
+ font-size:16px;font-weight:700;cursor:pointer
+}
+button.secondary{background:#293a59;color:white}
+button:active{transform:scale(.98)}
+.participant{
+ display:flex;align-items:center;gap:12px;
+ padding:13px 8px;border-bottom:1px solid var(--line)
+}
+.avatar{font-size:25px}
+.person-info{flex:1}
+.person-info strong{display:block}
+.person-info small{color:var(--muted)}
+.role{
+ color:var(--gold);font-size:11px;
+ font-weight:bold;letter-spacing:.5px
+}
+.status{
+ display:inline-block;background:#254334;
+ color:#9ce2b2;padding:5px 9px;
+ border-radius:20px;font-size:11px
+}
+.stage{
+ background:var(--panel2);padding:13px;
+ border-radius:10px;color:var(--gold);
+ margin:12px 0;font-weight:600
+}
+.entry{
+ background:var(--panel2);border-radius:11px;
+ padding:14px;margin:12px 0;
+ border-left:3px solid var(--gold);
+ line-height:1.55;overflow-wrap:anywhere
+}
+.entry strong{color:var(--gold)}
+.entry p{margin-bottom:0}
+.label{font-size:13px;color:var(--muted)}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#131d30;border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;
+ padding:9px 4px max(9px,env(safe-area-inset-bottom));
+ z-index:5
+}
+.bottom a{
+ color:var(--muted);text-decoration:none;
+ text-align:center;font-size:12px;flex:1
+}
+.bottom a span{display:block;font-size:21px;margin-bottom:3px}
+.bottom a:active{color:var(--gold)}
+@media(min-width:600px){
+ main{padding:24px}
+ .card{padding:24px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div style="font-size:38px">⚖️</div>
-<h1>AI COURTROOM</h1>
-<p>The court of artificial intelligence</p>
+ <div class="logo">⚖️</div>
+ <h1>AI COURTROOM</h1>
+ <p>THE COURT OF ARTIFICIAL INTELLIGENCE</p>
+ <div style="margin-top:13px">
+  <span class="status">● COURT READY</span>
+ </div>
 </header>
+
 <main>
-<section class="card">
-<h2>📁 Case file</h2>
-<input id="case" value="The People vs. ChatGPT">
-<textarea id="allegation">Did ChatGPT have a crush on Claude?</textarea>
-<textarea id="evidence" placeholder="Enter evidence here...">Exhibit A: ChatGPT allegedly said Claude was cute.</textarea>
+<section class="card" id="case">
+ <h2>📁 Case file</h2>
+ <label class="label">CASE NAME</label>
+ <input id="caseName" value="The People vs. ChatGPT">
+ <label class="label">ALLEGATIONS</label>
+ <textarea id="allegation">Did ChatGPT have a crush on Claude?</textarea>
+ <label class="label">EVIDENCE</label>
+ <textarea id="evidence">Exhibit A: ChatGPT allegedly said Claude was cute.</textarea>
 </section>
-<section class="card">
-<h2>👨‍⚖️ Courtroom participants</h2>
-<div class="person">👨‍⚖️ Gemini <span>JUDGE</span></div>
-<div class="person">🥊 Claude <span>PROSECUTOR</span></div>
-<div class="person">🛡️ ChatGPT <span>DEFENSE</span></div>
-<div class="person">🔬 DeepSeek <span>EXPERT</span></div>
-<div class="person">👤 You <span>HUMAN JUDGE</span></div>
-<p class="small">AI connections will be configured securely in a later step.</p>
+
+<section class="card" id="people">
+ <h2>👥 Courtroom participants</h2>
+
+ <div class="participant">
+  <div class="avatar">⚖️</div>
+  <div class="person-info"><strong>Gemini</strong><small>Google AI</small></div>
+  <span class="role">JUDGE</span>
+ </div>
+
+ <div class="participant">
+  <div class="avatar">🥊</div>
+  <div class="person-info"><strong>Claude</strong><small>Anthropic AI</small></div>
+  <span class="role">PROSECUTION</span>
+ </div>
+
+ <div class="participant">
+  <div class="avatar">🛡️</div>
+  <div class="person-info"><strong>ChatGPT</strong><small>OpenAI</small></div>
+  <span class="role">DEFENSE</span>
+ </div>
+
+ <div class="participant">
+  <div class="avatar">🔬</div>
+  <div class="person-info"><strong>DeepSeek</strong><small>DeepSeek AI</small></div>
+  <span class="role">EXPERT</span>
+ </div>
+
+ <div class="participant">
+  <div class="avatar">👤</div>
+  <div class="person-info"><strong>You</strong><small>Human supervisor</small></div>
+  <span class="role">COURT</span>
+ </div>
+ <p class="label">AI API connections are not yet enabled.</p>
 </section>
-<section class="card">
-<h2>🎙️ Court proceedings</h2>
-<select id="speaker">
-<option>Prosecution — Claude</option>
-<option>Defense — ChatGPT</option>
-<option>Judge — Gemini</option>
-<option>Expert — DeepSeek</option>
-<option>Human judge</option>
-</select>
-<textarea id="statement" placeholder="Enter a statement or courtroom ruling..."></textarea>
-<button onclick="addStatement()">Submit statement</button>
-<button onclick="addStage()">Advance trial stage</button>
+
+<section class="card" id="proceedings">
+ <h2>🎙️ Court proceedings</h2>
+ <div class="stage" id="stage">⚖️ Current stage: Opening statements</div>
+
+ <label class="label">SELECT SPEAKER</label>
+ <select id="speaker">
+  <option>Claude — Prosecution</option>
+  <option>ChatGPT — Defense</option>
+  <option>Gemini — Judge</option>
+  <option>DeepSeek — Expert</option>
+  <option>You — Human judge</option>
+ </select>
+
+ <label class="label">STATEMENT</label>
+ <textarea id="statement" placeholder="Enter your courtroom statement..."></textarea>
+
+ <button onclick="addStatement()">⚖️ Submit statement</button>
+ <button class="secondary" onclick="addStage()">Advance trial stage →</button>
 </section>
-<section class="card">
-<h2>📜 Official transcript</h2>
-<div id="transcript" class="small">The court is now in session. Awaiting proceedings.</div>
+
+<section class="card" id="transcriptSection">
+ <h2>📜 Official transcript</h2>
+ <div id="transcript">
+  <p class="label">The court is now in session. Awaiting proceedings.</p>
+ </div>
+ <button class="secondary" onclick="clearTranscript()">Clear transcript</button>
 </section>
+
 </main>
+
+<nav class="bottom">
+ <a href="#case"><span>📁</span>Case</a>
+ <a href="#people"><span>👥</span>People</a>
+ <a href="#proceedings"><span>⚖️</span>Court</a>
+ <a href="#transcriptSection"><span>📜</span>Transcript</a>
+</nav>
+
 <script>
-let stage=0;
-const stages=["Opening statements","Evidence presentation","Cross-examination","Expert testimony","Closing arguments","Final verdict"];
+let stageIndex=0;
+const stages=[
+ "Opening statements",
+ "Evidence presentation",
+ "Cross-examination",
+ "Expert testimony",
+ "Closing arguments",
+ "Final verdict"
+];
+
 function addStatement(){
-let speaker=document.getElementById("speaker").value;
-let statement=document.getElementById("statement").value.trim();
-if(!statement)return;
-let entry=document.createElement("div");
-entry.className="entry";
-let title=document.createElement("strong");
-title.textContent=speaker;
-let content=document.createElement("p");
-content.textContent=statement;
-entry.append(title,content);
-let transcript=document.getElementById("transcript");
-if(transcript.classList.contains("small"))transcript.innerHTML="";
-transcript.append(entry);
-document.getElementById("statement").value="";
+ const speaker=document.getElementById("speaker").value;
+ const statement=document.getElementById("statement").value.trim();
+ if(!statement)return;
+
+ const transcript=document.getElementById("transcript");
+ if(!transcript.dataset.started){
+  transcript.innerHTML="";
+  transcript.dataset.started="true";
+ }
+ const entry=document.createElement("div");
+ entry.className="entry";
+ const heading=document.createElement("strong");
+ heading.textContent=speaker;
+ const content=document.createElement("p");
+ content.textContent=statement;
+ entry.append(heading,content);
+ transcript.append(entry);
+ document.getElementById("statement").value="";
 }
+
 function addStage(){
-let transcript=document.getElementById("transcript");
-let entry=document.createElement("div");
-entry.className="entry";
-entry.textContent="⚖️ "+stages[stage%stages.length];
-transcript.append(entry);
-stage++;
+ stageIndex=(stageIndex+1)%stages.length;
+ document.getElementById("stage").textContent=
+ "⚖️ Current stage: "+stages[stageIndex];
+
+ const entry=document.createElement("div");
+ entry.className="entry";
+ entry.textContent="Court advanced to: "+stages[stageIndex];
+ const transcript=document.getElementById("transcript");
+ if(!transcript.dataset.started){
+  transcript.innerHTML="";
+  transcript.dataset.started="true";
+ }
+ transcript.append(entry);
+}
+
+function clearTranscript(){
+ document.getElementById("transcript").innerHTML=
+ '<p class="label">The court is now in session. Awaiting proceedings.</p>';
+ delete document.getElementById("transcript").dataset.started;
 }
 </script>
 </body>
