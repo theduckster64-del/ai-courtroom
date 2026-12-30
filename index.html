@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101522">
 <title>AI Courtroom</title>
+
 <style>
 :root {
   --bg:#0b1020;
@@ -28,8 +29,10 @@ header{
  border-bottom:2px solid var(--gold)
 }
 .logo{font-size:35px}
-h1{font-family:Georgia,serif;color:var(--gold);
- font-size:29px;margin:7px 0}
+h1{
+ font-family:Georgia,serif;color:var(--gold);
+ font-size:29px;margin:7px 0
+}
 header p{color:var(--muted);font-size:13px;margin:0}
 main{width:100%;max-width:650px;margin:auto;padding:14px}
 .card{
@@ -52,7 +55,11 @@ button{
  font-size:16px;font-weight:700;cursor:pointer
 }
 button.secondary{background:#293a59;color:white}
-button:active{transform:scale(.98)}
+button.danger{background:#58313b;color:white}
+button:disabled{
+ opacity:.45;cursor:not-allowed
+}
+button:active:not(:disabled){transform:scale(.98)}
 .participant{
  display:flex;align-items:center;gap:12px;
  padding:13px 8px;border-bottom:1px solid var(--line)
@@ -70,6 +77,9 @@ button:active{transform:scale(.98)}
  color:#9ce2b2;padding:5px 9px;
  border-radius:20px;font-size:11px
 }
+.status.closed{
+ background:#49332c;color:#f0c58b
+}
 .stage{
  background:var(--panel2);padding:13px;
  border-radius:10px;color:var(--gold);
@@ -82,8 +92,37 @@ button:active{transform:scale(.98)}
  line-height:1.55;overflow-wrap:anywhere
 }
 .entry strong{color:var(--gold)}
-.entry p{margin-bottom:0}
+.entry p{margin-bottom:0;white-space:pre-wrap}
+.entry time{
+ display:block;color:var(--muted);
+ font-size:11px;margin-top:9px
+}
+.entry.evidence{border-left-color:#83b6df}
+.entry.system{border-left-color:#8795ad}
+.entry.verdict{border-left-color:#9ce2b2}
 .label{font-size:13px;color:var(--muted)}
+.small-note{
+ color:var(--muted);font-size:12px;line-height:1.5
+}
+.progress{
+ display:flex;gap:5px;margin:12px 0
+}
+.progress span{
+ height:5px;flex:1;border-radius:5px;
+ background:#35445f
+}
+.progress span.done{background:var(--gold)}
+.empty{
+ color:var(--muted);font-size:13px;
+ text-align:center;padding:18px 5px
+}
+.transcript-heading{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px
+}
+.count{
+ color:var(--muted);font-size:12px
+}
 .bottom{
  position:fixed;bottom:0;left:0;right:0;
  background:#131d30;border-top:1px solid var(--line);
@@ -95,7 +134,9 @@ button:active{transform:scale(.98)}
  color:var(--muted);text-decoration:none;
  text-align:center;font-size:12px;flex:1
 }
-.bottom a span{display:block;font-size:21px;margin-bottom:3px}
+.bottom a span{
+ display:block;font-size:21px;margin-bottom:3px
+}
 .bottom a:active{color:var(--gold)}
 @media(min-width:600px){
  main{padding:24px}
@@ -103,6 +144,7 @@ button:active{transform:scale(.98)}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -110,61 +152,101 @@ button:active{transform:scale(.98)}
  <h1>AI COURTROOM</h1>
  <p>THE COURT OF ARTIFICIAL INTELLIGENCE</p>
  <div style="margin-top:13px">
-  <span class="status">● COURT READY</span>
+  <span class="status" id="courtStatus">● COURT READY</span>
  </div>
 </header>
 
 <main>
+
+<!-- CASE FILE -->
+
 <section class="card" id="case">
  <h2>📁 Case file</h2>
+
  <label class="label">CASE NAME</label>
  <input id="caseName" value="The People vs. ChatGPT">
+
  <label class="label">ALLEGATIONS</label>
  <textarea id="allegation">Did ChatGPT have a crush on Claude?</textarea>
+
  <label class="label">EVIDENCE</label>
  <textarea id="evidence">Exhibit A: ChatGPT allegedly said Claude was cute.</textarea>
+
+ <button onclick="recordCase()">📂 Enter case into court record</button>
+
+ <p class="small-note">
+ Case information is saved automatically on this device.
+ </p>
 </section>
+
+<!-- PARTICIPANTS -->
 
 <section class="card" id="people">
  <h2>👥 Courtroom participants</h2>
 
  <div class="participant">
   <div class="avatar">⚖️</div>
-  <div class="person-info"><strong>Gemini</strong><small>Google AI</small></div>
+  <div class="person-info">
+   <strong>Gemini</strong>
+   <small>Google AI</small>
+  </div>
   <span class="role">JUDGE</span>
  </div>
 
  <div class="participant">
   <div class="avatar">🥊</div>
-  <div class="person-info"><strong>Claude</strong><small>Anthropic AI</small></div>
+  <div class="person-info">
+   <strong>Claude</strong>
+   <small>Anthropic AI</small>
+  </div>
   <span class="role">PROSECUTION</span>
  </div>
 
  <div class="participant">
   <div class="avatar">🛡️</div>
-  <div class="person-info"><strong>ChatGPT</strong><small>OpenAI</small></div>
+  <div class="person-info">
+   <strong>ChatGPT</strong>
+   <small>OpenAI</small>
+  </div>
   <span class="role">DEFENSE</span>
  </div>
 
  <div class="participant">
   <div class="avatar">🔬</div>
-  <div class="person-info"><strong>DeepSeek</strong><small>DeepSeek AI</small></div>
+  <div class="person-info">
+   <strong>DeepSeek</strong>
+   <small>DeepSeek AI</small>
+  </div>
   <span class="role">EXPERT</span>
  </div>
 
  <div class="participant">
   <div class="avatar">👤</div>
-  <div class="person-info"><strong>You</strong><small>Human supervisor</small></div>
+  <div class="person-info">
+   <strong>You</strong>
+   <small>Human supervisor</small>
+  </div>
   <span class="role">COURT</span>
  </div>
- <p class="label">AI API connections are not yet enabled.</p>
+
+ <p class="small-note">
+ AI API connections are not yet enabled. Statements are currently entered manually.
+ </p>
 </section>
+
+<!-- PROCEEDINGS -->
 
 <section class="card" id="proceedings">
  <h2>🎙️ Court proceedings</h2>
- <div class="stage" id="stage">⚖️ Current stage: Opening statements</div>
+
+ <div class="stage" id="stage">
+  ⚖️ Current stage: Opening statements
+ </div>
+
+ <div class="progress" id="progress"></div>
 
  <label class="label">SELECT SPEAKER</label>
+
  <select id="speaker">
   <option>Claude — Prosecution</option>
   <option>ChatGPT — Defense</option>
@@ -174,18 +256,52 @@ button:active{transform:scale(.98)}
  </select>
 
  <label class="label">STATEMENT</label>
- <textarea id="statement" placeholder="Enter your courtroom statement..."></textarea>
 
- <button onclick="addStatement()">⚖️ Submit statement</button>
- <button class="secondary" onclick="addStage()">Advance trial stage →</button>
+ <textarea id="statement"
+ placeholder="Enter your courtroom statement..."></textarea>
+
+ <button id="submitButton" onclick="addStatement()">
+ ⚖️ Submit statement
+ </button>
+
+ <button class="secondary" onclick="addEvidence()">
+ 📑 Introduce evidence
+ </button>
+
+ <button class="secondary" id="advanceButton" onclick="addStage()">
+ Advance trial stage →
+ </button>
+
+ <p class="small-note" id="stageHint">
+ The court is accepting opening statements.
+ </p>
 </section>
 
+<!-- TRANSCRIPT -->
+
 <section class="card" id="transcriptSection">
- <h2>📜 Official transcript</h2>
- <div id="transcript">
-  <p class="label">The court is now in session. Awaiting proceedings.</p>
+
+ <div class="transcript-heading">
+  <h2>📜 Official transcript</h2>
+  <span class="count" id="entryCount">0 entries</span>
  </div>
- <button class="secondary" onclick="clearTranscript()">Clear transcript</button>
+
+ <div id="transcript">
+  <p class="empty">The court is now in session. Awaiting proceedings.</p>
+ </div>
+
+ <button class="secondary" onclick="exportTranscript()">
+ 📥 Export official transcript
+ </button>
+
+ <button class="secondary" onclick="clearTranscript()">
+ Clear transcript
+ </button>
+
+ <button class="danger" onclick="resetTrial()">
+ Reset entire trial
+ </button>
+
 </section>
 
 </main>
@@ -198,8 +314,14 @@ button:active{transform:scale(.98)}
 </nav>
 
 <script>
-let stageIndex=0;
-const stages=[
+
+/* ==================================
+   AI COURTROOM ENGINE
+================================== */
+
+const STORAGE_KEY = "aiCourtroom_v2";
+
+const stages = [
  "Opening statements",
  "Evidence presentation",
  "Cross-examination",
@@ -208,48 +330,432 @@ const stages=[
  "Final verdict"
 ];
 
+let state = {
+ stageIndex: 0,
+ entries: [],
+ started: false,
+ concluded: false
+};
+
+/* ==================================
+   STORAGE
+================================== */
+
+function saveState(){
+ try{
+  state.caseName = document.getElementById("caseName").value;
+  state.allegation = document.getElementById("allegation").value;
+  state.evidence = document.getElementById("evidence").value;
+
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+ }catch(error){
+  console.warn("Could not save courtroom data:",error);
+ }
+}
+
+function loadState(){
+ try{
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if(!saved)return;
+
+  const data = JSON.parse(saved);
+
+  if(!data || !Array.isArray(data.entries))return;
+
+  state = {
+   stageIndex: Math.min(
+    Math.max(Number(data.stageIndex)||0,0),
+    stages.length-1
+   ),
+   entries:data.entries,
+   started:Boolean(data.started),
+   concluded:Boolean(data.concluded)
+  };
+
+  document.getElementById("caseName").value =
+   data.caseName || "The People vs. ChatGPT";
+
+  document.getElementById("allegation").value =
+   data.allegation || "";
+
+  document.getElementById("evidence").value =
+   data.evidence || "";
+
+ }catch(error){
+  console.warn("Could not load courtroom data:",error);
+ }
+}
+
+/* ==================================
+   TIME AND TRANSCRIPT
+================================== */
+
+function getTimestamp(){
+ return new Date().toLocaleString([],{
+  dateStyle:"medium",
+  timeStyle:"short"
+ });
+}
+
+function addEntry(type,speaker,message){
+ state.entries.push({
+  type,
+  speaker,
+  message,
+  timestamp:getTimestamp()
+ });
+
+ saveState();
+ renderTranscript();
+}
+
+function renderTranscript(){
+
+ const transcript = document.getElementById("transcript");
+ transcript.replaceChildren();
+
+ if(state.entries.length===0){
+  const empty = document.createElement("p");
+  empty.className="empty";
+  empty.textContent="The court is now in session. Awaiting proceedings.";
+  transcript.appendChild(empty);
+ }else{
+
+  state.entries.forEach(item=>{
+
+   const entry = document.createElement("div");
+   entry.className="entry";
+
+   if(item.type==="evidence")entry.classList.add("evidence");
+   if(item.type==="system")entry.classList.add("system");
+   if(item.type==="verdict")entry.classList.add("verdict");
+
+   const heading = document.createElement("strong");
+   heading.textContent=item.speaker;
+
+   const content = document.createElement("p");
+   content.textContent=item.message;
+
+   const time = document.createElement("time");
+   time.textContent=item.timestamp;
+
+   entry.append(heading,content,time);
+   transcript.appendChild(entry);
+  });
+ }
+
+ document.getElementById("entryCount").textContent =
+  state.entries.length+" entries";
+}
+
+/* ==================================
+   CASE RECORDING
+================================== */
+
+function recordCase(){
+
+ if(state.concluded){
+  alert("This trial has concluded. Reset it to start another case.");
+  return;
+ }
+
+ const name = document.getElementById("caseName").value.trim();
+ const allegation = document.getElementById("allegation").value.trim();
+
+ if(!name || !allegation){
+  alert("Please enter a case name and allegations.");
+  return;
+ }
+
+ if(state.started){
+  alert("The case has already been entered into the court record.");
+  return;
+ }
+
+ state.started=true;
+
+ addEntry(
+  "system",
+  "COURT CLERK",
+  "Case officially entered into the court record.\n\n"+
+  "Case: "+name+"\n\n"+
+  "Allegations: "+allegation
+ );
+
+ updateCourt();
+}
+
+/* ==================================
+   STATEMENTS
+================================== */
+
 function addStatement(){
+
+ if(state.concluded){
+  alert("The trial has concluded. No further statements are permitted.");
+  return;
+ }
+
  const speaker=document.getElementById("speaker").value;
  const statement=document.getElementById("statement").value.trim();
- if(!statement)return;
 
- const transcript=document.getElementById("transcript");
- if(!transcript.dataset.started){
-  transcript.innerHTML="";
-  transcript.dataset.started="true";
+ if(!statement){
+  alert("Please enter a statement first.");
+  return;
  }
- const entry=document.createElement("div");
- entry.className="entry";
- const heading=document.createElement("strong");
- heading.textContent=speaker;
- const content=document.createElement("p");
- content.textContent=statement;
- entry.append(heading,content);
- transcript.append(entry);
+
+ if(!state.started){
+  alert("Enter the case into the court record first.");
+  return;
+ }
+
+ const isJudge =
+  speaker.startsWith("Gemini") ||
+  speaker.startsWith("You —");
+
+ const isVerdict = state.stageIndex===stages.length-1 && isJudge;
+
+ if(state.stageIndex===stages.length-1 && !isJudge){
+  alert("Only the judge can deliver the final verdict.");
+  return;
+ }
+
+ addEntry(
+  isVerdict?"verdict":"statement",
+  speaker+" — "+stages[state.stageIndex],
+  statement
+ );
+
  document.getElementById("statement").value="";
+
+ if(isVerdict){
+  state.concluded=true;
+
+  addEntry(
+   "system",
+   "COURT CLERK",
+   "The judge has delivered the final verdict. The trial is officially concluded."
+  );
+ }
+
+ saveState();
+ updateCourt();
 }
+
+/* ==================================
+   EVIDENCE
+================================== */
+
+function addEvidence(){
+
+ if(state.concluded){
+  alert("The trial has concluded.");
+  return;
+ }
+
+ if(!state.started){
+  alert("Enter the case into the court record first.");
+  return;
+ }
+
+ const evidence=document.getElementById("evidence").value.trim();
+
+ if(!evidence){
+  alert("Please enter evidence in the case file first.");
+  return;
+ }
+
+ addEntry(
+  "evidence",
+  "COURT EXHIBIT",
+  evidence
+ );
+
+ alert("Evidence successfully entered into the official transcript.");
+}
+
+/* ==================================
+   TRIAL PROGRESSION
+================================== */
 
 function addStage(){
- stageIndex=(stageIndex+1)%stages.length;
- document.getElementById("stage").textContent=
- "⚖️ Current stage: "+stages[stageIndex];
 
- const entry=document.createElement("div");
- entry.className="entry";
- entry.textContent="Court advanced to: "+stages[stageIndex];
- const transcript=document.getElementById("transcript");
- if(!transcript.dataset.started){
-  transcript.innerHTML="";
-  transcript.dataset.started="true";
+ if(state.concluded){
+  alert("The trial has already concluded.");
+  return;
  }
- transcript.append(entry);
+
+ if(!state.started){
+  alert("Enter the case into the court record first.");
+  return;
+ }
+
+ if(state.stageIndex>=stages.length-1){
+  alert("The court is already at the final verdict stage.");
+  return;
+ }
+
+ state.stageIndex++;
+
+ addEntry(
+  "system",
+  "COURT CLERK",
+  "Trial advanced to: "+stages[state.stageIndex]
+ );
+
+ updateCourt();
 }
+
+/* ==================================
+   COURT DISPLAY
+================================== */
+
+function updateCourt(){
+
+ const stageName=stages[state.stageIndex];
+
+ document.getElementById("stage").textContent =
+  "⚖️ Current stage: "+stageName;
+
+ const progress=document.getElementById("progress");
+ progress.replaceChildren();
+
+ stages.forEach((stage,index)=>{
+  const bar=document.createElement("span");
+
+  if(index<=state.stageIndex){
+   bar.className="done";
+  }
+
+  progress.appendChild(bar);
+ });
+
+ const status=document.getElementById("courtStatus");
+
+ if(state.concluded){
+  status.textContent="● TRIAL CONCLUDED";
+  status.className="status closed";
+ }else if(state.started){
+  status.textContent="● COURT IN SESSION";
+  status.className="status";
+ }else{
+  status.textContent="● COURT READY";
+  status.className="status";
+ }
+
+ document.getElementById("submitButton").disabled =
+  state.concluded;
+
+ document.getElementById("advanceButton").disabled =
+  state.concluded || state.stageIndex===stages.length-1;
+
+ document.getElementById("stageHint").textContent =
+  state.concluded
+   ? "The trial has officially concluded."
+   : state.stageIndex===stages.length-1
+    ? "The judge must now deliver the final verdict."
+    : "The court is accepting "+stageName.toLowerCase()+".";
+
+}
+
+/* ==================================
+   TRANSCRIPT MANAGEMENT
+================================== */
 
 function clearTranscript(){
- document.getElementById("transcript").innerHTML=
- '<p class="label">The court is now in session. Awaiting proceedings.</p>';
- delete document.getElementById("transcript").dataset.started;
+
+ if(!confirm("Clear all transcript entries? Case information and trial stage will remain.")){
+  return;
+ }
+
+ state.entries=[];
+ saveState();
+ renderTranscript();
 }
+
+function resetTrial(){
+
+ if(!confirm("Reset the entire trial? This will erase its transcript and progress.")){
+  return;
+ }
+
+ state={
+  stageIndex:0,
+  entries:[],
+  started:false,
+  concluded:false
+ };
+
+ saveState();
+ renderTranscript();
+ updateCourt();
+
+ document.getElementById("statement").value="";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ==================================
+   EXPORT TRANSCRIPT
+================================== */
+
+function exportTranscript(){
+
+ if(state.entries.length===0){
+  alert("There are no transcript entries to export.");
+  return;
+ }
+
+ const caseName=document.getElementById("caseName").value;
+
+ let output =
+  "AI COURTROOM — OFFICIAL TRANSCRIPT\n"+
+  "================================\n\n"+
+  "CASE: "+caseName+"\n"+
+  "STAGE: "+stages[state.stageIndex]+"\n"+
+  "STATUS: "+(state.concluded?"CONCLUDED":"IN SESSION")+
+  "\n\n";
+
+ state.entries.forEach((item,index)=>{
+  output+=
+   (index+1)+". "+item.speaker+"\n"+
+   item.message+"\n"+
+   "["+item.timestamp+"]\n\n"+
+   "--------------------------------\n\n";
+ });
+
+ const blob=new Blob([output],{
+  type:"text/plain;charset=utf-8"
+ });
+
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="AI-Courtroom-Transcript.txt";
+ link.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ==================================
+   AUTOMATIC SAVING
+================================== */
+
+["caseName","allegation","evidence"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",saveState);
+});
+
+/* ==================================
+   INITIALIZATION
+================================== */
+
+loadState();
+renderTranscript();
+updateCourt();
+
 </script>
+
 </body>
 </html>
